@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>&#x41a;&#x438;&#x440;&#x438;&#x43b;&#x43b; &#x414;&#x440;&#x43e;&#x43f;</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#0b0b0c;color:#f5f5f7;min-height:100vh;padding-bottom:78px}
+.hdr{position:sticky;top:0;z-index:30;background:#121214;border-bottom:1px solid #26262a;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:800;font-size:17px;color:#facc15;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.bal-box{display:flex;align-items:center;gap:8px}
+.bal{background:#1b1b1f;border:1px solid #facc15;color:#facc15;padding:6px 11px;border-radius:10px;font-weight:700;font-size:13px;white-space:nowrap}
+.btn{background:#facc15;color:#0b0b0c;border:none;border-radius:10px;padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;transition:transform .08s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:#1e1e24;color:#f5f5f7;border:1px solid #303038}
+.btn-red{background:#ef4444;color:#fff}
+.btn-grn{background:#22c55e;color:#0b0b0c}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:35;background:#121214;border-top:1px solid #26262a;display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px}
+.nav .nav-btn{background:none;border:none;color:#9ca3af;font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;cursor:pointer;border-radius:8px}
+.nav .nav-btn.act{color:#facc15;background:#1c1c21}
+.nav .nav-btn span.ic{font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.sec{display:none}
+.sec.act{display:block}
+.card{background:#121214;border:1px solid #26262a;border-radius:14px;padding:13px;margin-bottom:12px}
+.title{font-size:15px;font-weight:700;color:#facc15;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.grid-cases{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.grid-cases{grid-template-columns:repeat(3,1fr)}}
+.case-card{background:#16161a;border:1px solid #292930;border-radius:13px;padding:12px;text-align:center;cursor:pointer;transition:border-color .15s,transform .12s;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.case-card:hover{border-color:#facc15;transform:translateY(-2px)}
+.case-ic{font-size:34px;line-height:1.1}
+.case-nm{font-weight:700;font-size:13px;color:#fff}
+.case-pr{background:#facc15;color:#0b0b0c;font-weight:800;font-size:12px;padding:4px 8px;border-radius:8px;display:inline-block;margin:0 auto}
+.roul-box{position:relative;overflow:hidden;background:#0e0e11;border:2px solid #facc15;border-radius:12px;height:96px;margin:10px 0}
+.roul-pin{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#facc15;z-index:5;transform:translateX(-50%);box-shadow:0 0 10px #facc15}
+.roul-track{display:flex;align-items:center;height:100%;will-change:transform}
+.roul-it{min-width:96px;width:96px;height:82px;margin:0 4px;background:#18181d;border:1px solid #2f2f38;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center}
+.roul-it .em{font-size:26px}
+.roul-it .nm{font-size:10px;color:#e5e7eb;margin-top:2px;line-height:1.1;max-height:22px;overflow:hidden}
+.roul-it .vl{font-size:10px;color:#facc15;font-weight:700}
+.drop-list{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}
+.drop-row{background:#18181d;border:1px solid #282830;border-radius:9px;padding:7px 9px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.inv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.inv-grid{grid-template-columns:repeat(3,1fr)}}
+.inv-it{background:#17171c;border:1px solid #2b2b33;border-radius:11px;padding:9px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.inv-it.sel{border-color:#facc15;background:#221f11}
+.upg-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wheel-box{position:relative;width:210px;height:210px;margin:4px auto}
+.wheel{width:100%;height:100%;border-radius:50%;border:5px solid #2a2a32;position:relative;transition:transform 3.2s cubic-bezier(.12,.82,.22,1)}
+.arrow-ptr{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #facc15;z-index:6;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+.wheel-mid{position:absolute;inset:36px;background:#121214;border:2px solid #2c2c35;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#facc15}
+.crash-scr{background:#09090b;border:1px solid #2a2a33;border-radius:12px;height:175px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:10px}
+.crash-x{font-size:38px;font-weight:900;color:#facc15;z-index:3}
+.crash-st{font-size:12px;color:#9ca3af;margin-top:4px;z-index:3}
+.rocket-fly{position:absolute;font-size:30px;transition:transform .08s linear;z-index:2}
+.prof-top{display:flex;align-items:center;gap:12px}
+.ava{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;border:2px solid #facc15;background:#1e1e24;flex-shrink:0}
+.tit-badge{display:inline-block;background:#26210f;border:1px solid #facc15;color:#facc15;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.shop-it{background:#17171c;border:1px solid #2b2b33;border-radius:10px;padding:9px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+.inp{width:100%;background:#18181e;border:1px solid #32323c;color:#fff;padding:9px 11px;border-radius:10px;font-size:13px;outline:none}
+.inp:focus{border-color:#facc15}
+.row{display:flex;gap:8px;align-items:center}
+.list-row{background:#17171c;border:1px solid #292932;border-radius:10px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:13px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:60;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.open{display:flex}
+.modal{background:#121214;border:1px solid #facc15;border-radius:16px;padding:16px;width:100%;max-width:400px}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#facc15;color:#0b0b0c;font-weight:700;font-size:12px;padding:8px 14px;border-radius:999px;z-index:80;display:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<header class="hdr">
+  <div class="logo">&#x1f48e; &#x41a;&#x438;&#x440;&#x438;&#x43b;&#x43b; &#x414;&#x440;&#x43e;&#x43f;</div>
+  <div class="bal-box">
+    <div class="bal" id="balView">0 &#x1f4b0;</div>
+    <button class="btn btn-sec" onclick="openAccModal()">&#x410;&#x43a;&#x43a;&#x430;&#x443;&#x43d;&#x442;</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="sec act" id="sec-cases">
+    <div class="card" id="caseOpener" style="display:none">
+      <div class="title">
+        <span id="openCaseTitle">&#x41a;&#x435;&#x439;&#x441;</span>
+        <button class="btn btn-sec" onclick="closeCaseView()">&#x417;&#x430;&#x43a;&#x440;&#x44b;&#x442;&#x44c;</button>
+      </div>
+      <div class="roul-box">
+        <div class="roul-pin"></div>
+        <div class="roul-track" id="roulTrack"></div>
+      </div>
+      <div style="text-align:center;margin:8px 0">
+        <button class="btn" id="spinBtn" onclick="spinCase()">&#x41e;&#x442;&#x43a;&#x440;&#x44b;&#x442;&#x44c; &#x43a;&#x435;&#x439;&#x441;</button>
+      </div>
+      <div class="title" style="margin-top:12px;font-size:13px">&#x421;&#x43e;&#x434;&#x435;&#x440;&#x436;&#x438;&#x43c;&#x43e;&#x435; &#x43a;&#x435;&#x439;&#x441;&#x430;</div>
+      <div class="drop-list" id="caseDrops"></div>
+    </div>
+    <div class="card">
+      <div class="title"><span>&#x412;&#x44b;&#x431;&#x435;&#x440;&#x438;&#x442;&#x435; &#x43a;&#x435;&#x439;&#x441;</span><span style="font-size:12px;color:#9ca3af">10 &#x43a;&#x435;&#x439;&#x441;&#x43e;&#x432;</span></div>
+      <div class="grid-cases" id="casesGrid"></div>
+    </div>
+  </section>
+  <section class="sec" id="sec-inv">
+    <div class="card">
+      <div class="title">
+        <span>&#x418;&#x43d;&#x432;&#x435;&#x43d;&#x442;&#x430;&#x440;&#x44c; (<span id="invCount">0</span>)</span>
+        <button class="btn btn-sec" onclick="sellAllItems()">&#x41f;&#x440;&#x43e;&#x434;&#x430;&#x442;&#x44c; &#x432;&#x441;&#x451;</button>
+      </div>
+      <div class="inv-grid" id="invGrid"></div>
+    </div>
+  </section>
+  <section class="sec" id="sec-upg">
+    <div class="card">
+      <div class="title"><span>&#x410;&#x43f;&#x433;&#x440;&#x435;&#x439;&#x434; &#x43f;&#x440;&#x435;&#x434;&#x43c;&#x435;&#x442;&#x43e;&#x432;</span><span id="upgMultLabel" style="font-size:12px;color:#9ca3af">2x</span></div>
+      <div class="upg-wrap">
+        <div class="wheel-box">
+          <div class="arrow-ptr"></div>
+          <div class="wheel" id="upgWheel"></div>
+          <div class="wheel-mid"><span id="upgChanceTxt">50%</span><span style="font-size:10px;color:#9ca3af">&#x428;&#x410;&#x41d;&#x421;</span></div>
+        </div>
+        <div class="row" style="width:100%;justify-content:center">
+          <button class="btn btn-sec" onclick="setUpgMult(1.5)">1.5x</button>
+          <button class="btn btn-sec" onclick="setUpgMult(2)">2x</button>
+          <button class="btn btn-sec" onclick="setUpgMult(5)">5x</button>
+          <button class="btn btn-sec" onclick="setUpgMult(10)">10x</button>
+        </div>
+        <div style="font-size:12px;color:#d1d5db;text-align:center" id="upgSelInfo">&#x412;&#x44b;&#x431;&#x435;&#x440;&#x438;&#x442;&#x435; &#x43f;&#x440;&#x435;&#x434;&#x43c;&#x435;&#x442; &#x438;&#x437; &#x438;&#x43d;&#x432;&#x435;&#x43d;&#x442;&#x430;&#x440;&#x44f; &#x43d;&#x438;&#x436;&#x435;</div>
+        <button class="btn" id="upgSpinBtn" onclick="runUpgrade()">&#x423;&#x43b;&#x443;&#x447;&#x448;&#x438;&#x442;&#x44c;</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="title"><span>&#x41f;&#x440;&#x435;&#x434;&#x43c;&#x435;&#x442;&#x44b; &#x434;&#x43b;&#x44f; &#x430;&#x43f;&#x433;&#x440;&#x435;&#x439;&#x434;&#x430;</span></div>
+      <div class="inv-grid" id="upgInvGrid"></div>
+    </div>
+  </section>
+  <section class="sec" id="sec-crash">
+    <div class="card">
+      <div class="title"><span>&#x1f680; &#x41a;&#x440;&#x430;&#x448;-&#x438;&#x433;&#x440;&#x430; &#x420;&#x430;&#x43a;&#x435;&#x442;&#x430;</span><span id="crashHist" style="font-size:11px;color:#9ca3af"></span></div>
+      <div class="crash-scr">
+        <div class="rocket-fly" id="rocketIcon" style="left:16px;bottom:16px">&#x1f680;</div>
+        <div class="crash-x" id="crashMult">1.00x</div>
+        <div class="crash-st" id="crashState">&#x421;&#x434;&#x435;&#x43b;&#x430;&#x439;&#x442;&#x435; &#x441;&#x442;&#x430;&#x432;&#x43a;&#x443; &#x434;&#x43b;&#x44f; &#x437;&#x430;&#x43f;&#x443;&#x441;&#x43a;&#x430;</div>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <input class="inp" type="number" id="crashBet" value="25" min="1" placeholder="&#x421;&#x442;&#x430;&#x432;&#x43a;&#x430; (&#x41a;&#x43a;&#x43e;&#x439;&#x43d;&#x44b;)">
+        <button class="btn" id="crashStartBtn" onclick="startCrash()">&#x421;&#x442;&#x430;&#x440;&#x442;</button>
+        <button class="btn btn-grn" id="crashCashBtn" onclick="cashoutCrash()" disabled>&#x417;&#x430;&#x431;&#x440;&#x430;&#x442;&#x44c;</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sec" onclick="setCrashBet(10)">10</button>
+        <button class="btn btn-sec" onclick="setCrashBet(50)">50</button>
+        <button class="btn btn-sec" onclick="setCrashBet(100)">100</button>
+        <button class="btn btn-sec" onclick="setCrashBet(500)">500</button>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="sec-friends">
+    <div class="card">
+      <div class="title"><span>&#x41f;&#x43e;&#x438;&#x441;&#x43a; &#x438;&#x433;&#x440;&#x43e;&#x43a;&#x43e;&#x432;</span></div>
+      <div class="row" style="margin-bottom:10px">
+        <input class="inp" id="friendSearch" placeholder="&#x412;&#x432;&#x435;&#x434;&#x438;&#x442;&#x435; &#x43d;&#x438;&#x43a; &#x438;&#x433;&#x440;&#x43e;&#x43a;&#x430;..." oninput="renderFriends()">
+      </div>
+      <div id="searchUsersList"></div>
+    </div>
+    <div class="card">
+      <div class="title"><span>&#x41c;&#x43e;&#x438; &#x434;&#x440;&#x443;&#x437;&#x44c;&#x44f; (<span id="friendsCnt">0</span>)</span></div>
+      <div id="myFriendsList"></div>
+    </div>
+  </section>
+  <section class="sec" id="sec-leaders">
+    <div class="card">
+      <div class="title">
+        <span>&#x422;&#x430;&#x431;&#x43b;&#x438;&#x446;&#x430; &#x43b;&#x438;&#x434;&#x435;&#x440;&#x43e;&#x432;</span>
+        <div class="row">
+          <button class="btn btn-sec" id="leadModeCoins" onclick="setLeaderMode('coins')">&#x41f;&#x43e; &#x43c;&#x43e;&#x43d;&#x435;&#x442;&#x430;&#x43c;</button>
+          <button class="btn btn-sec" id="leadModeTime" onclick="setLeaderMode('time')">&#x41f;&#x43e; &#x432;&#x440;&#x435;&#x43c;&#x435;&#x43d;&#x438;</button>
+        </div>
+      </div>
+      <div id="leadersList"></div>
+    </div>
+  </section>
+  <section class="sec" id="sec-profile">
+    <div class="card">
+      <div class="prof-top">
+        <div class="ava" id="profAva">&#x1f464;</div>
+        <div>
+          <div style="font-weight:800;font-size:16px" id="profNick">&#x413;&#x43e;&#x441;&#x442;&#x44c;</div>
+          <div class="tit-badge" id="profTitle">&#x411;&#x435;&#x437; &#x442;&#x438;&#x442;&#x443;&#x43b;&#x430;</div>
+          <div style="font-size:11px;color:#9ca3af;margin-top:4px">&#x412; &#x438;&#x433;&#x440;&#x435;: <span id="profTime">00:00:00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="title"><span>&#x421;&#x43c;&#x430;&#x439;&#x43b; &#x43f;&#x440;&#x435;&#x434;&#x43c;&#x435;&#x442;&#x430; &#x43d;&#x430; &#x430;&#x432;&#x430;&#x442;&#x430;&#x440;&#x43a;&#x443;</span><button class="btn btn-sec" onclick="clearItemEmoji()">&#x421;&#x431;&#x440;&#x43e;&#x441;</button></div>
+      <div style="font-size:11px;color:#9ca3af;margin-bottom:8px">&#x41d;&#x430;&#x436;&#x43c;&#x438;&#x442;&#x435; &#x43d;&#x430; &#x43f;&#x440;&#x435;&#x434;&#x43c;&#x435;&#x442; &#x438;&#x437; &#x438;&#x43d;&#x432;&#x435;&#x43d;&#x442;&#x430;&#x440;&#x44f;, &#x447;&#x442;&#x43e;&#x431;&#x44b; &#x43f;&#x43e;&#x441;&#x442;&#x430;&#x432;&#x438;&#x442;&#x44c; &#x435;&#x433;&#x43e; &#x441;&#x43c;&#x430;&#x439;&#x43b; &#x43d;&#x430; &#x430;&#x432;&#x430;&#x442;&#x430;&#x440;</div>
+      <div class="row" style="flex-wrap:wrap" id="profInvEmojis"></div>
+    </div>
+    <div class="card">
+      <div class="title"><span>&#x410;&#x432;&#x430;&#x442;&#x430;&#x440;&#x43a;&#x438; (500 &#x41a;&#x43a;&#x43e;&#x439;&#x43d;&#x43e;&#x432;)</span></div>
+      <div class="shop-grid" id="avaShop"></div>
+    </div>
+    <div class="card">
+      <div class="title"><span>&#x422;&#x438;&#x442;&#x443;&#x43b;&#x44b; (1000 &#x41a;&#x43a;&#x43e;&#x439;&#x43d;&#x43e;&#x432;)</span></div>
+      <div class="shop-grid" id="titleShop"></div>
+    </div>
+  </section>
+</main>
+<nav class="nav">
+  <button class="nav-btn act" id="nav-cases" onclick="switchTab('cases')"><span class="ic">&#x1f4e6;</span>&#x41a;&#x435;&#x439;&#x441;&#x44b;</button>
+  <button class="nav-btn" id="nav-upg" onclick="switchTab('upg')"><span class="ic">&#x2699;&#xfe0f;</span>&#x410;&#x43f;&#x433;&#x440;&#x435;&#x439;&#x434;</button>
+  <button class="nav-btn" id="nav-crash" onclick="switchTab('crash')"><span class="ic">&#x1f680;</span>&#x420;&#x430;&#x43a;&#x435;&#x442;&#x430;</button>
+  <button class="nav-btn" id="nav-friends" onclick="switchTab('friends')"><span class="ic">&#x1f465;</span>&#x414;&#x440;&#x443;&#x437;&#x44c;&#x44f;</button>
+  <button class="nav-btn" id="nav-leaders" onclick="switchTab('leaders')"><span class="ic">&#x1f3c6;</span>&#x41b;&#x438;&#x434;&#x435;&#x440;&#x44b;</button>
+  <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')"><span class="ic">&#x1f464;</span>&#x41f;&#x440;&#x43e;&#x444;&#x438;&#x43b;&#x44c;</button>
+</nav>
+<div class="modal-bg" id="accModal">
+  <div class="modal">
+    <div class="title"><span>&#x410;&#x43a;&#x43a;&#x430;&#x443;&#x43d;&#x442;</span><button class="btn btn-sec" onclick="closeAccModal()">&#x2715;</button></div>
+    <div id="accLoggedBox" style="display:none">
+      <p style="font-size:13px;margin-bottom:10px">&#x412;&#x44b; &#x432;&#x43e;&#x448;&#x43b;&#x438; &#x43a;&#x430;&#x43a;: <strong style="color:#facc15" id="accCurName"></strong></p>
+      <div class="row">
+        <button class="btn btn-sec" onclick="switchTab('inv');closeAccModal()">&#x41e;&#x442;&#x43a;&#x440;&#x44b;&#x442;&#x44c; &#x438;&#x43d;&#x432;&#x435;&#x43d;&#x442;&#x430;&#x440;&#x44c;</button>
+        <button class="btn btn-red" onclick="logoutAcc()">&#x412;&#x44b;&#x439;&#x442;&#x438;</button>
+      </div>
+    </div>
+    <div id="accAuthBox">
+      <div style="margin-bottom:8px">
+        <input class="inp" id="authNick" placeholder="&#x41d;&#x438;&#x43a;&#x43d;&#x435;&#x439;&#x43c;">
+      </div>
+      <div style="margin-bottom:10px">
+        <input class="inp" id="authPass" type="password" placeholder="&#x41f;&#x430;&#x440;&#x43e;&#x43b;&#x44c;">
+      </div>
+      <div class="row">
+        <button class="btn" style="flex:1" onclick="loginAcc()">&#x412;&#x43e;&#x439;&#x442;&#x438;</button>
+        <button class="btn btn-sec" style="flex:1" onclick="regAcc()">&#x420;&#x435;&#x433;&#x438;&#x441;&#x442;&#x440;&#x430;&#x446;&#x438;&#x44f;</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const CASES = [
+  {
+    id: 'houses',
+    name: '\u0414\u043e\u043c\u0430',
+    icon: '\ud83c\udfe0',
+    price: 5,
+    items: [
+      { name: '\u0428\u0430\u043b\u0430\u0448', emoji: '\u26fa', price: 2, chance: 45 },
+      { name: '\u0414\u0430\u0447\u0430', emoji: '\ud83c\udfe1', price: 6, chance: 30 },
+      { name: '\u041a\u043e\u0442\u0442\u0435\u0434\u0436', emoji: '\ud83c\udfd8\ufe0f', price: 14, chance: 18 },
+      { name: '\u041e\u0441\u043e\u0431\u043d\u044f\u043a', emoji: '\ud83c\udff0', price: 35, chance: 7 }
+    ]
+  },
+  {
+    id: 'move',
+    name: '\u041f\u0435\u0440\u0435\u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435',
+    icon: '\ud83d\ude97',
+    price: 10,
+    items: [
+      { name: '\u0421\u0430\u043c\u043e\u043a\u0430\u0442', emoji: '\ud83d\udef4', price: 5, chance: 45 },
+      { name: '\u0412\u0435\u043b\u043e\u0441\u0438\u043f\u0435\u0434', emoji: '\ud83d\udeb2', price: 11, chance: 30 },
+      { name: '\u0421\u043f\u043e\u0440\u0442\u043a\u0430\u0440', emoji: '\ud83c\udfce\ufe0f', price: 28, chance: 18 },
+      { name: '\u0427\u0430\u0441\u0442\u043d\u044b\u0439 \u0434\u0436\u0435\u0442', emoji: '\ud83d\udee9\ufe0f', price: 70, chance: 7 }
+    ]
+  },
+  {
+    id: 'evo',
+    name: '\u042d\u0432\u043e\u043b\u044e\u0446\u0438\u044f',
+    icon: '\ud83e\uddec',
+    price: 25,
+    items: [
+      { name: '\u0410\u043c\u0451\u0431\u0430', emoji: '\ud83e\udda0', price: 12, chance: 45 },
+      { name: '\u0420\u044b\u0431\u0430', emoji: '\ud83d\udc1f', price: 28, chance: 30 },
+      { name: '\u0414\u0438\u043d\u043e\u0437\u0430\u0432\u0440', emoji: '\ud83e\udd96', price: 65, chance: 18 },
+      { name: '\u0421\u0432\u0435\u0440\u0445\u0440\u0430\u0437\u0443\u043c', emoji: '\ud83e\udde0', price: 160, chance: 7 }
+    ]
+  },
+  {
+    id: 'allin',
+    name: '\u0412\u0441\u0451 \u0438\u043b\u0438 \u043d\u0438\u0447\u0435\u0433\u043e',
+    icon: '\ud83c\udfb2',
+    price: 50,
+    items: [
+      { name: '\u041f\u0443\u0441\u0442\u043e\u0442\u0430', emoji: '\ud83d\udca8', price: 0, chance: 55 },
+      { name: '\u0417\u043e\u043b\u043e\u0442\u043e\u0439 \u0441\u043b\u0438\u0442\u043e\u043a', emoji: '\ud83e\ude99', price: 115, chance: 45 }
+    ]
+  },
+  {
+    id: 'ancient',
+    name: '\u0414\u0440\u0435\u0432\u043d\u043e\u0441\u0442\u044c',
+    icon: '\ud83c\udffa',
+    price: 10,
+    items: [
+      { name: '\u041a\u0430\u043c\u0435\u043d\u044c', emoji: '\ud83e\udea8', price: 4, chance: 45 },
+      { name: '\u041a\u043e\u043f\u044c\u0451', emoji: '\ud83d\udd31', price: 12, chance: 30 },
+      { name: '\u041a\u043e\u043b\u0435\u0441\u043d\u0438\u0446\u0430', emoji: '\ud83d\udede', price: 26, chance: 18 },
+      { name: '\u041f\u0438\u0440\u0430\u043c\u0438\u0434\u0430', emoji: '\ud83d\uded5', price: 65, chance: 7 }
+    ]
+  },
+  {
+    id: 'medieval',
+    name: '\u0421\u0440\u0435\u0434\u043d\u0438\u0435 \u0432\u0435\u043a\u0430',
+    icon: '\u2694\ufe0f',
+    price: 20,
+    items: [
+      { name: '\u0429\u0438\u0442', emoji: '\ud83d\udee1\ufe0f', price: 10, chance: 45 },
+      { name: '\u041c\u0435\u0447 \u0440\u044b\u0446\u0430\u0440\u044f', emoji: '\ud83d\udde1\ufe0f', price: 22, chance: 30 },
+      { name: '\u0411\u043e\u0435\u0432\u043e\u0439 \u043a\u043e\u043d\u044c', emoji: '\ud83d\udc0e', price: 50, chance: 18 },
+      { name: '\u041a\u043e\u0440\u043e\u043d\u0430 \u043a\u043e\u0440\u043e\u043b\u044f', emoji: '\ud83d\udc51', price: 130, chance: 7 }
+    ]
+  },
+  {
+    id: 'modern',
+    name: '\u041d\u043e\u0432\u043e\u0435 \u0432\u0440\u0435\u043c\u044f',
+    icon: '\ud83e\udded',
+    price: 45,
+    items: [
+      { name: '\u041a\u043e\u043c\u043f\u0430\u0441', emoji: '\ud83e\udded', price: 20, chance: 45 },
+      { name: '\u041f\u0430\u0440\u043e\u0432\u043e\u0437', emoji: '\ud83d\ude82', price: 48, chance: 30 },
+      { name: '\u0424\u0440\u0435\u0433\u0430\u0442', emoji: '\u26f5', price: 110, chance: 18 },
+      { name: '\u0410\u043b\u043c\u0430\u0437 \u0438\u043c\u043f\u0435\u0440\u0438\u0438', emoji: '\ud83d\udc8e', price: 280, chance: 7 }
+    ]
+  },
+  {
+    id: 'future',
+    name: '\u0411\u0443\u0434\u0443\u0449\u0435\u0435',
+    icon: '\ud83d\udef8',
+    price: 120,
+    items: [
+      { name: '\u0414\u0440\u043e\u043d', emoji: '\ud83e\udd16', price: 55, chance: 45 },
+      { name: '\u0411\u043b\u0430\u0441\u0442\u0435\u0440', emoji: '\ud83d\udd2b', price: 130, chance: 30 },
+      { name: '\u0417\u0432\u0435\u0437\u0434\u043e\u043b\u0451\u0442', emoji: '\ud83d\udef8', price: 290, chance: 18 },
+      { name: '\u0417\u0432\u0435\u0437\u0434\u0430 \u0441\u043c\u0435\u0440\u0442\u0438', emoji: '\ud83e\ude90', price: 720, chance: 7 }
+    ]
+  },
+  {
+    id: 'timemachine',
+    name: '\u041c\u0430\u0448\u0438\u043d\u0430 \u0432\u0440\u0435\u043c\u0435\u043d\u0438',
+    icon: '\u23f3',
+    price: 100,
+    items: [
+      { name: '\u041f\u0435\u0441\u043e\u0447\u043d\u044b\u0435 \u0447\u0430\u0441\u044b', emoji: '\u23f3', price: 45, chance: 45 },
+      { name: '\u0425\u0440\u043e\u043d\u043e\u043c\u0435\u0442\u0440', emoji: '\u231a', price: 110, chance: 30 },
+      { name: '\u041f\u043e\u0440\u0442\u0430\u043b', emoji: '\ud83c\udf00', price: 240, chance: 18 },
+      { name: '\u041a\u0430\u043f\u0441\u0443\u043b\u0430 \u0432\u0440\u0435\u043c\u0435\u043d\u0438', emoji: '\ud83d\udef8', price: 600, chance: 7 }
+    ]
+  },
+  {
+    id: 'people',
+    name: '\u041b\u044e\u0434\u0438',
+    icon: '\ud83e\uddd1',
+    price: 500,
+    items: [
+      { name: '\u0425\u043e\u043c\u043e\u0441\u0430\u043f\u0438\u0435\u043d\u0441', emoji: '\ud83e\uddcd', price: 35, chance: 30 },
+      { name: '\u0423\u0447\u0451\u043d\u044b\u0439', emoji: '\ud83e\uddd1\u200d\ud83d\udd2c', price: 250, chance: 30 },
+      { name: '\u0411\u0438\u043e\u0440\u043e\u0431\u043e\u0442', emoji: '\ud83e\uddbe', price: 500, chance: 15 },
+      { name: '\u0420\u0430\u0437\u0432\u0438\u043b \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e\u0441\u0442\u0438 \u043c\u043e\u0437\u0433\u0430 \u043d\u0430 \u0432\u0441\u0435 100%', emoji: '\ud83e\udd2f', price: 700, chance: 15 },
+      { name: '\u041a\u0438\u0440\u0438\u043b\u043b', emoji: '\ud83d\ude0e', price: 0, chance: 10 }
+    ]
+  }
+];
+
+const AVATARS = [
+  { id: 'av_case', name: '\u041a\u0435\u0439\u0441', icon: '\ud83d\udce6', bg: '#1e1e24', price: 500 },
+  { id: 'av_rocket', name: '\u0420\u0430\u043a\u0435\u0442\u0430', icon: '\ud83d\ude80', bg: '#1e1e24', price: 500 },
+  { id: 'av_upg', name: '\u0410\u043f\u0433\u0440\u0435\u0439\u0434\u0435\u0440', icon: '\u2699\ufe0f', bg: '#1e1e24', price: 500 },
+  { id: 'av_yellow', name: '\u0416\u0451\u043b\u0442\u044b\u0439', icon: '', bg: '#facc15', price: 500 },
+  { id: 'av_red', name: '\u041a\u0440\u0430\u0441\u043d\u044b\u0439', icon: '', bg: '#ef4444', price: 500 },
+  { id: 'av_blue', name: '\u0421\u0438\u043d\u0438\u0439', icon: '', bg: '#3b82f6', price: 500 },
+  { id: 'av_green', name: '\u0417\u0435\u043b\u0451\u043d\u044b\u0439', icon: '', bg: '#22c55e', price: 500 },
+  { id: 'av_purple', name: '\u0424\u0438\u043e\u043b\u0435\u0442\u043e\u0432\u044b\u0439', icon: '', bg: '#a855f7', price: 500 },
+  { id: 'av_orange', name: '\u041e\u0440\u0430\u043d\u0436\u0435\u0432\u044b\u0439', icon: '', bg: '#f97316', price: 500 },
+  { id: 'av_pink', name: '\u0420\u043e\u0437\u043e\u0432\u044b\u0439', icon: '', bg: '#ec4899', price: 500 },
+  { id: 'av_cyan', name: '\u0411\u0438\u0440\u044e\u0437\u043e\u0432\u044b\u0439', icon: '', bg: '#06b6d4', price: 500 }
+];
+
+const TITLES = [
+  '\u0422\u044b \u043c\u043d\u0435 \u043e\u0431\u0438\u0434\u043d\u043e \u0441\u043a\u0430\u0437\u0430\u043b',
+  '\u0423\u043f\u0440\u0430\u0432\u043b\u044f\u044e \u0441\u043e\u043b\u043d\u0446\u0435\u043c',
+  '\u0421\u0438\u043b\u0430 \u0441\u0432\u0435\u0442\u0430',
+  '\u0412\u0441\u043f\u044b\u0448\u043a\u0430',
+  '\u0410\u043c\u0435\u0440\u0438\u043a\u0430\u043d\u0441\u043a\u043e\u0435 \u0438\u0437\u043b\u0443\u0447\u0435\u043d\u0438\u0435',
+  '\u0428\u0430\u043f\u043a\u0430 \u0438\u0437 \u0444\u043e\u043b\u044c\u0433\u0438',
+  '\u0413\u043e\u0442\u043e\u0432\u044c \u043f\u043e\u043f\u043a\u0443',
+  '\u0410 \u0442\u044b \u0433\u043e\u043b\u043e\u0432\u043a\u0443',
+  '\u0414\u043e\u043c\u043e\u0439 \u0438\u0434\u0438'
+];
+
+const STORAGE_KEY = 'kirill_drop_state_v1';
+let state = loadState();
+let activeCase = null;
+let isSpinning = false;
+let upgSelIdx = -1;
+let upgMult = 2;
+let upgWheelDeg = 0;
+let upgBusy = false;
+let crashTimer = null;
+let crashRunning = false;
+let crashCurMult = 1;
+let crashTarget = 1;
+let crashActiveBet = 0;
+let leaderMode = 'coins';
+
+function defaultUser(nick, pass) {
+  return {
+    nick: nick,
+    pass: pass || '',
+    coins: 150,
+    timeSec: 0,
+    inventory: [],
+    friends: [],
+    ownedAvatars: [],
+    activeAvatar: '',
+    itemAvatarEmoji: '',
+    ownedTitles: [],
+    activeTitle: ''
+  };
+}
+
+function loadState() {
+  try {
+    const raw = window['localStorage'].getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.users === 'object') {
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return {
+    currentUser: null,
+    guest: defaultUser('\u0413\u043e\u0441\u0442\u044c', ''),
+    users: {}
+  };
+}
+
+function saveState() {
+  try {
+    window['localStorage'].setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function curAcc() {
+  if (state.currentUser && state.users[state.currentUser]) {
+    return state.users[state.currentUser];
+  }
+  return state.guest;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
+}
+
+function fmtSec(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+}
+
+function renderHeader() {
+  const u = curAcc();
+  document.getElementById('balView').textContent = Math.floor(u.coins) + ' \ud83d\udcb0';
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('act'));
+  document.querySelectorAll('.nav .nav-btn').forEach(b => b.classList.remove('act'));
+  const sec = document.getElementById('sec-' + tab);
+  if (sec) sec.classList.add('act');
+  const nav = document.getElementById('nav-' + tab);
+  if (nav) nav.classList.add('act');
+  renderAll();
+}
+
+function renderCases() {
+  const grid = document.getElementById('casesGrid');
+  grid.innerHTML = CASES.map(c => `
+    <div class="case-card" onclick="openCaseView('${c.id}')">
+      <div class="case-ic">${c.icon}</div>
+      <div class="case-nm">${c.name}</div>
+      <div class="case-pr">${c.price} \u041a\u043a\u043e\u0439\u043d\u043e\u0432</div>
+    </div>
+  `).join('');
+}
+
+function pickWeighted(items) {
+  const sum = items.reduce((a, b) => a + b.chance, 0);
+  let r = Math.random() * sum;
+  for (const it of items) {
+    if (r < it.chance) return it;
+    r -= it.chance;
+  }
+  return items[items.length - 1];
+}
+
+function openCaseView(id) {
+  if (isSpinning) return;
+  activeCase = CASES.find(c => c.id === id) || null;
+  if (!activeCase) return;
+  document.getElementById('caseOpener').style.display = 'block';
+  document.getElementById('openCaseTitle').textContent = activeCase.name + ' (' + activeCase.price + ' \u041a\u043a\u043e\u0439\u043d\u043e\u0432)';
+  document.getElementById('caseDrops').innerHTML = activeCase.items.map(it => `
+    <div class="drop-row">
+      <span>${it.emoji} ${it.name}</span>
+      <span style="color:#facc15;font-weight:700">${it.price} / ${it.chance}%</span>
+    </div>
+  `).join('');
+  buildRouletteStrip(null);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeCaseView() {
+  if (isSpinning) return;
+  activeCase = null;
+  document.getElementById('caseOpener').style.display = 'none';
+}
+
+function buildRouletteStrip(winItem) {
+  if (!activeCase) return;
+  const track = document.getElementById('roulTrack');
+  track.style.transition = 'none';
+  track.style.transform = 'translateX(0px)';
+  const total = 42;
+  const winIdx = 34;
+  const cells = [];
+  for (let i = 0; i < total; i++) {
+    const it = (i === winIdx && winItem) ? winItem : pickWeighted(activeCase.items);
+    cells.push(`
+      <div class="roul-it">
+        <div class="em">${it.emoji}</div>
+        <div class="nm">${it.name}</div>
+        <div class="vl">${it.price} \u041a\u043a</div>
+      </div>
+    `);
+  }
+  track.innerHTML = cells.join('');
+}
+
+function spinCase() {
+  if (!activeCase || isSpinning) return;
+  const u = curAcc();
+  if (u.coins < activeCase.price) {
+    showToast('\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043e\u0447\u043d\u043e \u041a\u043a\u043e\u0439\u043d\u043e\u0432');
+    return;
+  }
+  u.coins -= activeCase.price;
+  saveState();
+  renderHeader();
+
+  isSpinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  const winItem = pickWeighted(activeCase.items);
+  buildRouletteStrip(winItem);
+
+  const track = document.getElementById('roulTrack');
+  const boxW = track.parentElement.clientWidth;
+  const cardW = 104;
+  const winIdx = 34;
+  const jitter = (Math.random() - 0.5) * 44;
+  const offset = winIdx * cardW + cardW / 2 - boxW / 2 + jitter;
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      track.style.transition = 'transform 3.4s cubic-bezier(0.12, 0.85, 0.22, 1)';
+      track.style.transform = 'translateX(-' + offset + 'px)';
+    });
+  });
+
+  setTimeout(() => {
+    u.inventory.push({ name: winItem.name, emoji: winItem.emoji, price: winItem.price });
+    saveState();
+    isSpinning = false;
+    document.getElementById('spinBtn').disabled = false;
+    showToast('\u0412\u044b\u043f\u0430\u043b\u043e: ' + winItem.emoji + ' ' + winItem.name);
+    renderAll();
+  }, 3550);
+}
+
+function renderInventory() {
+  const u = curAcc();
+  document.getElementById('invCount').textContent = u.inventory.length;
+  const grid = document.getElementById('invGrid');
+  if (!u.inventory.length) {
+    grid.innerHTML = '<div style="color:#9ca3af;font-size:13px">\u0418\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u044c \u043f\u0443\u0441\u0442</div>';
+    return;
+  }
+  grid.innerHTML = u.inventory.map((it, idx) => `
+    <div class="inv-it">
+      <div style="font-size:28px">${it.emoji}</div>
+      <div style="font-size:12px;font-weight:700">${it.name}</div>
+      <div style="font-size:11px;color:#facc15">${it.price} \u041a\u043a\u043e\u0439\u043d\u043e\u0432</div>
+      <button class="btn btn-sec" style="padding:4px 9px;font-size:11px;margin-top:4px" onclick="sellItem(${idx})">\u041f\u0440\u043e\u0434\u0430\u0442\u044c</button>
+    </div>
+  `).join('');
+}
+
+function sellItem(idx) {
+  const u = curAcc();
+  const it = u.inventory[idx];
+  if (!it) return;
+  u.coins += it.price;
+  u.inventory.splice(idx, 1);
+  if (upgSelIdx === idx) upgSelIdx = -1;
+  saveState();
+  renderAll();
+  showToast('\u041f\u0440\u043e\u0434\u0430\u043d\u043e \u0437\u0430 ' + it.price);
+}
+
+function sellAllItems() {
+  const u = curAcc();
+  if (!u.inventory.length) return;
+  const total = u.inventory.reduce((a, b) => a + b.price, 0);
+  u.coins += total;
+  u.inventory = [];
+  upgSelIdx = -1;
+  saveState();
+  renderAll();
+  showToast('\u0412\u0441\u0451 \u043f\u0440\u043e\u0434\u0430\u043d\u043e \u043d\u0430 ' + total);
+}
+
+function setUpgMult(m) {
+  if (upgBusy) return;
+  upgMult = m;
+  renderUpgrade();
+}
+
+function selectUpgItem(idx) {
+  if (upgBusy) return;
+  upgSelIdx = upgSelIdx === idx ? -1 : idx;
+  renderUpgrade();
+}
+
+function renderUpgrade() {
+  const u = curAcc();
+  const chance = Math.min(85, Math.max(5, Math.round(90 / upgMult)));
+  document.getElementById('upgMultLabel').textContent = upgMult + 'x';
+  document.getElementById('upgChanceTxt').textContent = chance + '%';
+
+  const deg = (chance / 100) * 360;
+  const wheel = document.getElementById('upgWheel');
+  wheel.style.background = `conic-gradient(#22c55e 0deg ${deg}deg, #27272f ${deg}deg 360deg)`;
+
+  const selItem = u.inventory[upgSelIdx];
+  const info = document.getElementById('upgSelInfo');
+  if (selItem) {
+    const targetPrice = Math.round(selItem.price * upgMult);
+    info.textContent = selItem.emoji + ' ' + selItem.name + ' (' + selItem.price + ') -> ' + targetPrice + ' \u041a\u043a\u043e\u0439\u043d\u043e\u0432';
+  } else {
+    info.textContent = '\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u0438\u0437 \u0438\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u044f \u043d\u0438\u0436\u0435';
+  }
+
+  const grid = document.getElementById('upgInvGrid');
+  if (!u.inventory.length) {
+    grid.innerHTML = '<div style="color:#9ca3af;font-size:13px">\u041d\u0435\u0442 \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u043e\u0432</div>';
+    return;
+  }
+  grid.innerHTML = u.inventory.map((it, idx) => `
+    <div class="inv-it ${upgSelIdx === idx ? 'sel' : ''}" style="cursor:pointer" onclick="selectUpgItem(${idx})">
+      <div style="font-size:26px">${it.emoji}</div>
+      <div style="font-size:11px;font-weight:700">${it.name}</div>
+      <div style="font-size:11px;color:#facc15">${it.price}</div>
+    </div>
+  `).join('');
+}
+
+function runUpgrade() {
+  if (upgBusy) return;
+  const u = curAcc();
+  const it = u.inventory[upgSelIdx];
+  if (!it) {
+    showToast('\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043f\u0440\u0435\u0434\u043c\u0435\u0442');
+    return;
+  }
+  if (it.price <= 0) {
+    showToast('\u041f\u0440\u0435\u0434\u043c\u0435\u0442 \u0441 \u0446\u0435\u043d\u043e\u0439 0 \u043d\u0435\u043b\u044c\u0437\u044f \u0443\u043b\u0443\u0447\u0448\u0438\u0442\u044c');
+    return;
+  }
+  upgBusy = true;
+  document.getElementById('upgSpinBtn').disabled = true;
+
+  const chance = Math.min(85, Math.max(5, Math.round(90 / upgMult)));
+  const winDeg = (chance / 100) * 360;
+  const rollAngle = Math.random() * 360;
+  const won = rollAngle <= winDeg;
+
+  const extraSpins = 5 * 360;
+  const targetRotation = upgWheelDeg + extraSpins + (360 - (upgWheelDeg % 360)) + (360 - rollAngle);
+  upgWheelDeg = targetRotation;
+  document.getElementById('upgWheel').style.transform = 'rotate(' + upgWheelDeg + 'deg)';
+
+  setTimeout(() => {
+    const newPrice = Math.round(it.price * upgMult);
+    if (won) {
+      u.inventory[upgSelIdx] = {
+        name: '\u0410\u043f\u0433\u0440\u0435\u0439\u0434 ' + it.name,
+        emoji: it.emoji,
+        price: newPrice
+      };
+      showToast('\u0423\u0441\u043f\u0435\u0448\u043d\u044b\u0439 \u0430\u043f\u0433\u0440\u0435\u0439\u0434! +' + newPrice);
+    } else {
+      u.inventory.splice(upgSelIdx, 1);
+      upgSelIdx = -1;
+      showToast('\u0410\u043f\u0433\u0440\u0435\u0439\u0434 \u043d\u0435 \u0443\u0434\u0430\u043b\u0441\u044f');
+    }
+    saveState();
+    upgBusy = false;
+    document.getElementById('upgSpinBtn').disabled = false;
+    renderAll();
+  }, 3300);
+}
+
+function setCrashBet(v) {
+  if (!crashRunning) document.getElementById('crashBet').value = v;
+}
+
+function startCrash() {
+  if (crashRunning) return;
+  const u = curAcc();
+  const bet = Math.floor(Number(document.getElementById('crashBet').value));
+  if (!bet || bet <= 0 || u.coins < bet) {
+    showToast('\u041d\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0441\u0442\u0430\u0432\u043a\u0430 \u0438\u043b\u0438 \u043c\u0430\u043b\u043e \u041a\u043a\u043e\u0439\u043d\u043e\u0432');
+    return;
+  }
+  u.coins -= bet;
+  saveState();
+  renderHeader();
+
+  crashActiveBet = bet;
+  crashRunning = true;
+  crashCurMult = 1.00;
+  crashTarget = Math.random() < 0.12 ? 1.02 : Number((1 + Math.pow(Math.random(), -0.65) * 0.9).toFixed(2));
+  if (crashTarget > 25) crashTarget = 25;
+
+  document.getElementById('crashStartBtn').disabled = true;
+  document.getElementById('crashCashBtn').disabled = false;
+  document.getElementById('crashState').textContent = '\u0420\u0430\u043a\u0435\u0442\u0430 \u043b\u0435\u0442\u0438\u0442! \u0423\u0441\u043f\u0435\u0439\u0442\u0435 \u0437\u0430\u0431\u0440\u0430\u0442\u044c';
+
+  const multEl = document.getElementById('crashMult');
+  const rocketEl = document.getElementById('rocketIcon');
+  multEl.style.color = '#facc15';
+
+  crashTimer = setInterval(() => {
+    crashCurMult = Number((crashCurMult + 0.02 * crashCurMult).toFixed(2));
+    multEl.textContent = crashCurMult.toFixed(2) + 'x';
+    const progress = Math.min(1, (crashCurMult - 1) / 4);
+    rocketEl.style.transform = `translate(${progress * 210}px, -${progress * 110}px)`;
+
+    if (crashCurMult >= crashTarget) {
+      clearInterval(crashTimer);
+      crashRunning = false;
+      multEl.style.color = '#ef4444';
+      document.getElementById('crashState').textContent = '\u0412\u0437\u0440\u044b\u0432 \u043d\u0430 ' + crashTarget.toFixed(2) + 'x';
+      document.getElementById('crashStartBtn').disabled = false;
+      document.getElementById('crashCashBtn').disabled = true;
+      setTimeout(() => { rocketEl.style.transform = 'translate(0,0)'; }, 900);
+    }
+  }, 80);
+}
+
+function cashoutCrash() {
+  if (!crashRunning) return;
+  clearInterval(crashTimer);
+  crashRunning = false;
+  const win = Math.round(crashActiveBet * crashCurMult);
+  const u = curAcc();
+  u.coins += win;
+  saveState();
+  renderHeader();
+
+  document.getElementById('crashMult').style.color = '#22c55e';
+  document.getElementById('crashState').textContent = '\u0412\u044b \u0437\u0430\u0431\u0440\u0430\u043b\u0438 +' + win + ' \u041a\u043a\u043e\u0439\u043d\u043e\u0432';
+  document.getElementById('crashStartBtn').disabled = false;
+  document.getElementById('crashCashBtn').disabled = true;
+  setTimeout(() => { document.getElementById('rocketIcon').style.transform = 'translate(0,0)'; }, 900);
+}
+
+function renderFriends() {
+  const u = curAcc();
+  const q = (document.getElementById('friendSearch').value || '').trim().toLowerCase();
+  const allNicks = Object.keys(state.users).filter(n => n !== state.currentUser);
+  const filtered = q ? allNicks.filter(n => n.toLowerCase().includes(q)) : allNicks;
+
+  const searchBox = document.getElementById('searchUsersList');
+  if (!filtered.length) {
+    searchBox.innerHTML = '<div style="font-size:12px;color:#9ca3af">\u0417\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u0438\u0433\u0440\u043e\u043a\u0438 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u044b</div>';
+  } else {
+    searchBox.innerHTML = filtered.map(nick => {
+      const isFr = u.friends.includes(nick);
+      return `
+        <div class="list-row">
+          <span>${nick}</span>
+          <button class="btn ${isFr ? 'btn-sec' : ''}" style="padding:5px 10px;font-size:12px" onclick="toggleFriend('${nick.replace(/'/g, "\\'")}')">
+            ${isFr ? '\u0423\u0434\u0430\u043b\u0438\u0442\u044c' : '\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c'}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const validFriends = u.friends.filter(n => Boolean(state.users[n]));
+  document.getElementById('friendsCnt').textContent = validFriends.length;
+  const myBox = document.getElementById('myFriendsList');
+  if (!validFriends.length) {
+    myBox.innerHTML = '<div style="font-size:12px;color:#9ca3af">\u0421\u043f\u0438\u0441\u043e\u043a \u0434\u0440\u0443\u0437\u0435\u0439 \u043f\u0443\u0441\u0442</div>';
+  } else {
+    myBox.innerHTML = validFriends.map(nick => {
+      const fAcc = state.users[nick];
+      return `
+        <div class="list-row">
+          <div>
+            <div style="font-weight:700">${nick}</div>
+            <div style="font-size:11px;color:#9ca3af">${Math.floor(fAcc.coins)} \u041a\u043a\u043e\u0439\u043d\u043e\u0432 · ${fmtSec(fAcc.timeSec || 0)}</div>
+          </div>
+          <button class="btn btn-red" style="padding:5px 10px;font-size:12px" onclick="toggleFriend('${nick.replace(/'/g, "\\'")}')">\u0423\u0434\u0430\u043b\u0438\u0442\u044c</button>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function toggleFriend(nick) {
+  if (!state.currentUser) {
+    showToast('\u0412\u043e\u0439\u0434\u0438\u0442\u0435 \u0432 \u0430\u043a\u043a\u0430\u0443\u043d\u0442, \u0447\u0442\u043e\u0431\u044b \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0442\u044c \u0434\u0440\u0443\u0437\u0435\u0439');
+    return;
+  }
+  const u = curAcc();
+  const idx = u.friends.indexOf(nick);
+  if (idx >= 0) {
+    u.friends.splice(idx, 1);
+  } else if (state.users[nick]) {
+    u.friends.push(nick);
+  }
+  saveState();
+  renderFriends();
+}
+
+function setLeaderMode(m) {
+  leaderMode = m;
+  renderLeaders();
+}
+
+function renderLeaders() {
+  const realUsers = Object.values(state.users);
+  const box = document.getElementById('leadersList');
+  document.getElementById('leadModeCoins').style.borderColor = leaderMode === 'coins' ? '#facc15' : '#303038';
+  document.getElementById('leadModeTime').style.borderColor = leaderMode === 'time' ? '#facc15' : '#303038';
+
+  if (!realUsers.length) {
+    box.innerHTML = '<div style="font-size:12px;color:#9ca3af">\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0438\u0433\u0440\u043e\u043a\u043e\u0432</div>';
+    return;
+  }
+  const sorted = [...realUsers].sort((a, b) =>
+    leaderMode === 'coins' ? (b.coins - a.coins) : ((b.timeSec || 0) - (a.timeSec || 0))
+  );
+  box.innerHTML = sorted.map((p, i) => `
+    <div class="list-row">
+      <div style="display:flex;align-items:center;gap:8px">
+        <strong style="color:#facc15">#${i + 1}</strong>
+        <div>
+          <div style="font-weight:700">${p.nick}</div>
+          ${p.activeTitle ? `<div style="font-size:10px;color:#facc15">${p.activeTitle}</div>` : ''}
+        </div>
+      </div>
+      <div style="font-weight:700;color:#facc15">
+        ${leaderMode === 'coins' ? (Math.floor(p.coins) + ' \u041a\u043a') : fmtSec(p.timeSec || 0)}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderProfile() {
+  const u = curAcc();
+  document.getElementById('profNick').textContent = u.nick;
+  document.getElementById('profTitle').textContent = u.activeTitle || '\u0411\u0435\u0437 \u0442\u0438\u0442\u0443\u043b\u0430';
+  document.getElementById('profTime').textContent = fmtSec(u.timeSec || 0);
+
+  const avaEl = document.getElementById('profAva');
+  const avObj = AVATARS.find(a => a.id === u.activeAvatar);
+  avaEl.style.background = avObj ? avObj.bg : '#1e1e24';
+  if (u.itemAvatarEmoji) {
+    avaEl.textContent = u.itemAvatarEmoji;
+  } else if (avObj && avObj.icon) {
+    avaEl.textContent = avObj.icon;
+  } else if (!avObj) {
+    avaEl.textContent = '\ud83d\udc64';
+  } else {
+    avaEl.textContent = '';
+  }
+
+  const invEmBox = document.getElementById('profInvEmojis');
+  if (!u.inventory.length) {
+    invEmBox.innerHTML = '<span style="font-size:12px;color:#9ca3af">\u0418\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u044c \u043f\u0443\u0441\u0442</span>';
+  } else {
+    const uniq = [...new Set(u.inventory.map(x => x.emoji))];
+    invEmBox.innerHTML = uniq.map(em => `
+      <button class="btn btn-sec" style="font-size:20px;padding:6px 10px" onclick="setItemEmoji('${em}')">${em}</button>
+    `).join('');
+  }
+
+  document.getElementById('avaShop').innerHTML = AVATARS.map(a => {
+    const owned = u.ownedAvatars.includes(a.id);
+    const act = u.activeAvatar === a.id && !u.itemAvatarEmoji;
+    return `
+      <div class="shop-it">
+        <div style="display:flex;align-items:center;gap:7px">
+          <span style="width:24px;height:24px;border-radius:50%;background:${a.bg};display:inline-flex;align-items:center;justify-content:center;border:1px solid #3f3f46">${a.icon}</span>
+          <span>${a.name}</span>
+        </div>
+        <button class="btn ${act ? 'btn-grn' : owned ? 'btn-sec' : ''}" style="padding:4px 8px;font-size:11px" onclick="buyOrSetAva('${a.id}')">
+          ${act ? '\u0412\u044b\u0431\u0440\u0430\u043d\u043e' : owned ? '\u041d\u0430\u0434\u0435\u0442\u044c' : '500'}
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('titleShop').innerHTML = TITLES.map((t, i) => {
+    const owned = u.ownedTitles.includes(t);
+    const act = u.activeTitle === t;
+    return `
+      <div class="shop-it">
+        <span style="font-size:11px;line-height:1.2">${t}</span>
+        <button class="btn ${act ? 'btn-grn' : owned ? 'btn-sec' : ''}" style="padding:4px 8px;font-size:11px;flex-shrink:0" onclick="buyOrSetTitle(${i})">
+          ${act ? '\u041d\u0430\u0434\u0435\u0442' : owned ? '\u0412\u044b\u0431\u0440\u0430\u0442\u044c' : '1000'}
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+function setItemEmoji(em) {
+  const u = curAcc();
+  u.itemAvatarEmoji = em;
+  saveState();
+  renderProfile();
+}
+
+function clearItemEmoji() {
+  const u = curAcc();
+  u.itemAvatarEmoji = '';
+  saveState();
+  renderProfile();
+}
+
+function buyOrSetAva(id) {
+  const u = curAcc();
+  const av = AVATARS.find(a => a.id === id);
+  if (!av) return;
+  if (!u.ownedAvatars.includes(id)) {
+    if (u.coins < av.price) {
+      showToast('\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043e\u0447\u043d\u043e \u041a\u043a\u043e\u0439\u043d\u043e\u0432');
+      return;
+    }
+    u.coins -= av.price;
+    u.ownedAvatars.push(id);
+  }
+  u.itemAvatarEmoji = '';
+  u.activeAvatar = id;
+  saveState();
+  renderAll();
+}
+
+function buyOrSetTitle(idx) {
+  const u = curAcc();
+  const t = TITLES[idx];
+  if (!t) return;
+  if (!u.ownedTitles.includes(t)) {
+    if (u.coins < 1000) {
+      showToast('\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043e\u0447\u043d\u043e \u041a\u043a\u043e\u0439\u043d\u043e\u0432');
+      return;
+    }
+    u.coins -= 1000;
+    u.ownedTitles.push(t);
+  }
+  u.activeTitle = t;
+  saveState();
+  renderAll();
+}
+
+function openAccModal() {
+  const logged = Boolean(state.currentUser && state.users[state.currentUser]);
+  document.getElementById('accLoggedBox').style.display = logged ? 'block' : 'none';
+  document.getElementById('accAuthBox').style.display = logged ? 'none' : 'block';
+  if (logged) document.getElementById('accCurName').textContent = state.currentUser;
+  document.getElementById('accModal').classList.add('open');
+}
+
+function closeAccModal() {
+  document.getElementById('accModal').classList.remove('open');
+}
+
+function regAcc() {
+  const nick = (document.getElementById('authNick').value || '').trim();
+  const pass = (document.getElementById('authPass').value || '').trim();
+  if (!nick || !pass) {
+    showToast('\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043d\u0438\u043a \u0438 \u043f\u0430\u0440\u043e\u043b\u044c');
+    return;
+  }
+  if (state.users[nick]) {
+    showToast('\u042d\u0442\u043e\u0442 \u043d\u0438\u043a \u0443\u0436\u0435 \u0437\u0430\u043d\u044f\u0442');
+    return;
+  }
+  state.users[nick] = defaultUser(nick, pass);
+  state.currentUser = nick;
+  saveState();
+  closeAccModal();
+  renderAll();
+  showToast('\u0410\u043a\u043a\u0430\u0443\u043d\u0442 \u0441\u043e\u0437\u0434\u0430\u043d');
+}
+
+function loginAcc() {
+  const nick = (document.getElementById('authNick').value || '').trim();
+  const pass = (document.getElementById('authPass').value || '').trim();
+  const acc = state.users[nick];
+  if (!acc || acc.pass !== pass) {
+    showToast('\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043d\u0438\u043a \u0438\u043b\u0438 \u043f\u0430\u0440\u043e\u043b\u044c');
+    return;
+  }
+  state.currentUser = nick;
+  saveState();
+  closeAccModal();
+  renderAll();
+  showToast('\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c, ' + nick);
+}
+
+function logoutAcc() {
+  state.currentUser = null;
+  saveState();
+  closeAccModal();
+  renderAll();
+}
+
+function renderAll() {
+  renderHeader();
+  renderCases();
+  renderInventory();
+  renderUpgrade();
+  renderFriends();
+  renderLeaders();
+  renderProfile();
+}
+
+setInterval(() => {
+  const u = curAcc();
+  u.timeSec = (u.timeSec || 0) + 1;
+  saveState();
+  const pt = document.getElementById('profTime');
+  if (pt) pt.textContent = fmtSec(u.timeSec);
+  if (document.getElementById('sec-leaders').classList.contains('act') && leaderMode === 'time') {
+    renderLeaders();
+  }
+}, 1000);
+
+renderAll();
+</script>
+</body>
+</html>
